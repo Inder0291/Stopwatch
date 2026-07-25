@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Stopwatch</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Stopwatch Glass Card -->
+        <main class="stopwatch-card glass">
+            <div class="stopwatch-circle" id="stopwatchCircle">
+                <div class="time-display">
+                    <span class="time-unit" id="hours">00</span><span class="colon">:</span>
+                    <span class="time-unit" id="minutes">00</span><span class="colon">:</span>
+                    <span class="time-unit" id="seconds">00</span><span class="colon colon-ms">:</span>
+                    <span class="time-unit ms" id="milliseconds">00</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btnLap" class="btn btn-secondary ripple" disabled>
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    Lap
+                </button>
+                <button id="btnStart" class="btn btn-primary ripple">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Start
+                </button>
+                <button id="btnPause" class="btn btn-warning ripple hidden">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    Pause
+                </button>
+                <button id="btnResume" class="btn btn-success ripple hidden">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Resume
+                </button>
+                <button id="btnReset" class="btn btn-danger ripple hidden">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                    Reset
+                </button>
+            </div>
+        </main>
+
+        <!-- Lap History Panel -->
+        <aside class="laps-panel glass">
+            <div class="laps-header">
+                <h2>Laps</h2>
+                <button id="btnClearLaps" class="btn-clear hidden ripple">Clear All</button>
+            </div>
+            <div class="laps-list" id="lapsList">
+                <div class="empty-state">No laps recorded yet</div>
+            </div>
+        </aside>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
